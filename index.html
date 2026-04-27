@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>マイメモ</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    /* スマホで見やすいシンプルなデザイン */
+    body { font-family: sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; color: #333; }
+    h1 { font-size: 1.5rem; text-align: center; }
+    #memo-container { display: none; } /* 初期状態は非表示 */
+    textarea { width: 100%; box-sizing: border-box; height: 100px; margin-bottom: 10px; padding: 10px; font-size: 1rem; border-radius: 8px; border: 1px solid #ccc; }
+    button { width: 100%; padding: 12px; font-size: 1rem; border: none; border-radius: 8px; background-color: #007bff; color: white; cursor: pointer; margin-bottom: 20px; }
+    button.logout { background-color: #6c757d; }
+    .memo-item { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 10px; white-space: pre-wrap; word-wrap: break-word;}
+  </style>
+</head>
+<body>
+  <h1>📝 マイメモ</h1>
+
+  <div id="login-container">
+    <p style="text-align: center;">自分専用のメモアプリです</p>
+    <button id="login-btn">Googleでログイン</button>
+  </div>
+
+  <div id="memo-container">
+    <textarea id="memo-input" placeholder="メモを入力..."></textarea>
+    <button id="save-btn">保存する</button>
+    <div id="memo-list"></div>
+    <button id="logout-btn" class="logout">ログアウト</button>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+  
+  <script type="module" src="app.js"></script>
+</body>
+</html>
